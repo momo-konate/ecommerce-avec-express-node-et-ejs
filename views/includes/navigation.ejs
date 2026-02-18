@@ -1,0 +1,51 @@
+<nav>
+  <div class="nav-brand" style="font-weight: 800; font-size: 1.5rem; margin-right: 2rem; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">BOUTIQUE PRO</div>
+  <ul>
+    <% const currentPath = typeof path !== 'undefined' ? path : '' %>
+    <li><a href="/" class="<%= currentPath === '/' ? 'active' : '' %>"><span>🏠</span>Accueil</a></li>
+    <li><a href="/boutique" class="<%= currentPath === '/boutique' ? 'active' : '' %>"><span>🛍️</span>Boutique</a></li>
+    <li>
+      <a href="/panier" class="<%= currentPath === '/panier' ? 'active' : '' %>" style="position: relative;">
+        <span>🛒</span>
+        Panier
+        <% if (cartItemCount > 0) { %>
+          <span class="cart-badge"><%= cartItemCount %></span>
+        <% } %>
+      </a>
+    </li>
+    <li><a href="/commandes" class="<%= currentPath === '/commandes' ? 'active' : '' %>"><span>📦</span>Commandes</a></li>
+    <li><a href="/admin/produits" class="<%= (currentPath === '/admin/produits' || currentPath === '/admin/edit-product') ? 'active' : '' %>"><span>⚙️</span>Admin</a></li>
+    <li><a href="/admin/add-product" class="<%= currentPath === '/admin/add-product' ? 'active' : '' %>"><span>➕</span>Ajouter</a></li>
+  </ul>
+</nav>
+
+<% if ((success_msg && success_msg.length > 0) || (error_msg && error_msg.length > 0)) { %>
+  <div id="toast-container" class="toast-container">
+    <% if (success_msg && success_msg.length > 0) { %>
+      <div class="user-message user-message--success active">
+        <span class="toast-icon">✅</span>
+        <div class="toast-content"><%= success_msg %></div>
+        <button class="toast-close" onclick="this.parentElement.remove()">&times;</button>
+      </div>
+    <% } %>
+
+    <% if (error_msg && error_msg.length > 0) { %>
+      <div class="user-message user-message--error active">
+        <span class="toast-icon">❌</span>
+        <div class="toast-content"><%= error_msg %></div>
+        <button class="toast-close" onclick="this.parentElement.remove()">&times;</button>
+      </div>
+    <% } %>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      const toasts = document.querySelectorAll('.user-message');
+      toasts.forEach(t => {
+        t.style.opacity = '0';
+        t.style.transform = 'translateX(50px)';
+        setTimeout(() => t.remove(), 500);
+      });
+    }, 4000);
+  </script>
+<% } %>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../includes/head.ejs') %>
+  <body>
+    <%- include('../includes/navigation.ejs') %>
+    <main>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+            <h1>Vos Commandes</h1>
+            <% if (orders.length > 0) { %>
+                <form action="/tout-supprimer-commandes" method="POST" style="margin: 0; padding: 0; background: none; border: none; width: auto; box-shadow: none;">
+                    <button type="submit" class="btn btn-danger-ghost">
+                        <span>🗑️</span> Vider tout
+                    </button>
+                </form>
+            <% } %>
+        </div>
+
+        <div class="orders-container">
+            <% if (orders.length <= 0) { %>
+                <div class="centered">
+                    <p style="text-align: center; color: var(--text-muted); font-size: 1.2rem;">
+                        <span>📦</span><br>
+                        Vous n'avez pas encore passé de commande.
+                    </p>
+                    <a href="/boutique" class="btn btn-accent" style="margin-top: 2rem;">Commencer vos achats</a>
+                </div>
+            <% } else { %>
+                <% orders.forEach(order => { %>
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div>
+                                <span class="order-id">Commande #<%= order.id %></span>
+                                <span class="order-date"><%= new Date(order.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) %></span>
+                            </div>
+                            <form action="/commande-supprimer" method="POST" style="margin: 0; padding: 0; background: none; border: none; width: auto; box-shadow: none;">
+                                <input type="hidden" name="orderId" value="<%= order.id %>">
+                                <button type="submit" class="order-delete-btn" title="Supprimer cette commande">
+                                    <span>🗑️</span>
+                                </button>
+                            </form>
+                        </div>
+                        <div class="order-body">
+                            <ul class="order-items-list">
+                                <% order.products.forEach(p => { %>
+                                    <li class="order-item-detail">
+                                        <a href="/produits/<%= p.id %>" class="order-item-link">
+                                            <div class="order-item-info-group">
+                                                <div class="order-item-thumbnail">
+                                                    <img src="<%= p.imageUrl %>" alt="<%= p.title %>">
+                                                </div>
+                                                <span class="order-item-name">
+                                                    <%= p.title %>
+                                                </span>
+                                            </div>
+                                        </a>
+                                        <span class="order-item-qty">x <%= p.commandeItem.quantity %></span>
+                                    </li>
+                                <% }) %>
+                            </ul>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+    </main>
+  </body>
+</html>

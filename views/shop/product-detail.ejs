@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('../includes/head.ejs') %>
+  <body>
+    <%- include('../includes/navigation.ejs') %>
+    <main>
+      <div class="product-detail-container">
+        <!-- Left: Product Image -->
+        <div class="product-detail-gallery">
+          <div class="glass-panel detail-image-wrapper">
+            <img
+              src="<%= product.imageUrl %>"
+              alt="<%= product.title %>"
+              class="detail-image"
+            />
+          </div>
+        </div>
+
+        <!-- Right: Product Info -->
+        <div class="product-detail-content">
+          <nav
+            class="breadcrumb"
+            style="
+              background: none;
+              border: none;
+              box-shadow: none;
+              padding: 0;
+              margin: 0 0 1rem 0;
+              width: auto;
+              position: static;
+              backdrop-filter: none;
+            "
+          >
+            <a
+              href="/boutique"
+              style="
+                padding: 0;
+                background: none;
+                font-size: 0.85rem;
+                color: var(--text-dim);
+              "
+              >Boutique</a
+            >
+            <span style="color: var(--text-dim); margin: 0 0.5rem">/</span>
+            <span style="font-size: 0.85rem; color: var(--primary)"
+              ><%= product.title %></span
+            >
+          </nav>
+
+          <h1
+            style="
+              text-align: left;
+              margin-bottom: 1rem;
+              font-size: clamp(2rem, 4vw, 3rem);
+            "
+          >
+            <%= product.title %>
+          </h1>
+
+          <div class="price-badge">
+            <span class="price-value"><%= product.price %></span>
+            <span class="price-currency">FCFA</span>
+          </div>
+
+          <div class="product-description-wrapper">
+            <p><%= product.description %></p>
+          </div>
+
+          <div class="product-features">
+            <div class="feature-item">
+              <span class="feature-icon">🛡️</span>
+              <div class="feature-text">
+                <strong>Garantie Pro</strong>
+                <span>12 mois de protection inclus</span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">🚀</span>
+              <div class="feature-text">
+                <strong>Livraison Express</strong>
+                <span>Gratuite a plus de 20 000 FCFA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-actions">
+            <form
+              action="/ajouter-au-panier"
+              method="POST"
+              style="
+                margin: 0;
+                padding: 0;
+                background: none;
+                border: none;
+                box-shadow: none;
+                max-width: none;
+              "
+            >
+              <input type="hidden" name="productId" value="<%= product.id %>" />
+              <button class="btn btn-accent btn-large" type="submit">
+                <span>🛒 Ajouter au panier</span>
+              </button>
+            </form>
+            <a href="/boutique" class="btn btn-large">
+              <span>Retour</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

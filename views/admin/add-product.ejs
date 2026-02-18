@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('../includes/head.ejs') %>
+  <body>
+    <%- include('../includes/navigation.ejs') %>
+    <main>
+        <div class="glass-panel" style="max-width: 700px; margin: 2rem auto; padding: 4rem; border-radius: var(--radius-lg);">
+            <h1 style="text-align: left; margin-bottom: 2.5rem; font-size: 2.5rem;">✨ Nouveau Produit</h1>
+            <form action="/admin/add-product" method="POST" enctype="multipart/form-data" style="margin: 0; padding: 0; background: none; border: none; box-shadow: none; max-width: none;">
+                <div class="form-control">
+                    <label for="title">Titre du produit</label>
+                    <input type="text" id="title" name="title" placeholder="Ex: Casque Audio Premium" required />
+                </div>
+                <div class="form-control">
+                    <label for="price">Prix (FCFA)</label>
+                    <input type="number" id="price" name="price" step="0.01" placeholder="0.00" required />
+                </div>
+                <div class="form-control">
+                    <label for="image">Image du produit</label>
+                    <input type="file" id="image" name="image" required />
+                </div>
+                <div class="form-control">
+                    <label for="description">Description détaillée</label>
+                    <textarea id="description" name="description" rows="5" placeholder="Décrivez votre produit ici..." required></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-accent" style="flex: 2;">
+                        <span>🚀 Créer le produit</span>
+                    </button>
+                    <a href="/admin/produits" class="btn" style="flex: 1;">
+                        <span>Annuler</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </main>
+  </body>
+</html>

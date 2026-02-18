@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../includes/head.ejs') %>
+  <body>
+    <%- include('../includes/navigation.ejs') %>
+    <main>
+        <div class="shop-header">
+            <h1>Bienvenue dans notre Boutique</h1>
+            <form action="/boutique" method="GET" class="search-form">
+                <input type="text" name="search" placeholder="Rechercher un produit..." value="<%= search %>">
+                <button type="submit" class="btn">Rechercher</button>
+                <% if (search) { %>
+                    <a href="/boutique" class="btn btn-secondary">Effacer</a>
+                <% } %>
+            </form>
+        </div>
+      
+      <% if (prods.length > 0) { %>
+      <div class="product-list">
+        <% prods.forEach(product => { %>
+          <div class="product-card">
+            <div class="product-image-container">
+              <img src="<%= product.imageUrl %>" alt="<%= product.title %>" class="product-image" />
+            </div>
+            <div class="product-info">
+              <h2 class="product-name"><%= product.title %></h2>
+              <p class="product-description"><%= product.description %></p>
+              <p class="product-price"><%= product.price %> FCFA</p>
+            </div>
+            <div class="product-actions">
+              <a href="/produits/<%= product.id %>" class="btn">
+                <span>Détails</span>
+              </a>
+              <form action="/ajouter-au-panier" method="POST" style="margin: 0; padding: 0; background: none; border: none; box-shadow: none; width: auto; flex: 1; display: flex;">
+                  <input type="hidden" name="productId" value="<%= product.id %>">
+                  <button type="submit" class="btn btn-accent">
+                    <span>🛒 +</span>
+                  </button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+
+      <div class="pagination">
+        <% if (currentPage !== 1 && previousPage !== 1) { %>
+            <a href="/boutique?page=1&search=<%= search %>">1</a>
+        <% } %>
+        <% if (hasPreviousPage) { %>
+            <a href="/boutique?page=<%= previousPage %>&search=<%= search %>"><%= previousPage %></a>
+        <% } %>
+        <a href="/boutique?page=<%= currentPage %>&search=<%= search %>" class="active"><%= currentPage %></a>
+        <% if (hasNextPage) { %>
+            <a href="/boutique?page=<%= nextPage %>&search=<%= search %>"><%= nextPage %></a>
+        <% } %>
+        <% if (lastPage !== currentPage && nextPage !== lastPage) { %>
+            <a href="/boutique?page=<%= lastPage %>&search=<%= search %>"><%= lastPage %></a>
+        <% } %>
+      </div>
+
+    <% } else { %>
+      <div class="no-products">
+        <p>Aucun produit trouvé.</p>
+        <% if (search) { %>
+            <a href="/boutique" class="btn">Voir tous les produits</a>
+        <% } %>
+      </div>
+    <% } %>
+    </main>
+
+  </body>
+</html>

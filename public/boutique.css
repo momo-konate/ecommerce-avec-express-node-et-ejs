@@ -1,0 +1,73 @@
+nav {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  justify-content: center;
+  background-color: #f8f9fa;
+  padding: 0.5rem;
+  border-radius: 5px;
+}
+nav a {
+  text-decoration: none;
+  color: #007bff;
+  font-weight: bold;
+}
+h1 {
+  text-align: center;
+  color: #333;
+}
+p {
+  text-align: center;
+  color: #666;
+  font-size: 1.2rem;
+}
+li {
+  list-style: none;
+  margin: 0.5rem 0;
+}
+.product-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.product-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  width: 18rem;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.product-image {
+  width: 100%;
+  height: 12rem;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 1rem;
+  text-align: center;
+}
+
+.product-name {
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+  color: #333;
+}
+
+.product-price {
+  font-size: 1rem;
+  color: #582df5; /* couleur qui va avec ton app */
+  font-weight: bold;
+}

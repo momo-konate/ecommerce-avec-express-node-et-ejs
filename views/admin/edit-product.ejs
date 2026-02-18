@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('../includes/head.ejs') %>
+  <body>
+    <%- include('../includes/navigation.ejs') %>
+    <main>
+        <div class="glass-panel" style="max-width: 700px; margin: 2rem auto; padding: 4rem; border-radius: var(--radius-lg);">
+            <h1 style="text-align: left; margin-bottom: 2.5rem; font-size: 2.5rem;">
+                <%= editing ? '📝 Modifier le Produit' : '✨ Nouveau Produit' %>
+            </h1>
+            <form action="/admin/<%= editing ? 'edit-product' : 'add-product' %>" method="POST" enctype="multipart/form-data" style="margin: 0; padding: 0; background: none; border: none; box-shadow: none; max-width: none;">
+                <div class="form-control">
+                    <label for="title">Titre du produit</label>
+                    <input type="text" id="title" name="title" value="<%= product.title %>" required />
+                </div>
+                <div class="form-control">
+                    <label for="price">Prix (FCFA)</label>
+                    <input type="number" id="price" name="price" step="0.01" value="<%= product.price %>" required />
+                </div>
+                <div class="form-control">
+                    <label for="image">Image du produit (Laisser vide pour conserver l'actuelle)</label>
+                    <input type="file" id="image" name="image" />
+                </div>
+                <div class="form-control">
+                    <label for="description">Description détaillée</label>
+                    <textarea id="description" name="description" rows="5" required><%= product.description %></textarea>
+                </div>
+        
+                <% if (editing) { %>
+                    <input type="hidden" name="productId" value="<%= product.id %>">
+                <% } %>
+        
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-accent" style="flex: 2;">
+                        <span><%= editing ? '💾 Enregistrer' : '🚀 Créer' %></span>
+                    </button>
+                    <a href="/admin/produits" class="btn" style="flex: 1;">
+                        <span>Annuler</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </main>
+  </body>
+</html>

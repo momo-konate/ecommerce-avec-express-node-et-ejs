@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../includes/head.ejs') %>
+  <body>
+    <%- include('../includes/navigation.ejs') %>
+    <main>
+        <h1>Votre Panier</h1>
+          <section class="commande">
+    <h2 class="total">Total: <%= totalPrice %> FCFA</h2>
+
+    <% if (products.length > 0) { %>
+        <form action="/checkout" method="POST">
+            <button type="submit" class="btn-commande">
+                Passer la commande
+            </button>
+        </form>
+    <% } %>
+</section>
+        <% if (products.length > 0) { %>
+            <ul class="cart-list">
+                <% products.forEach(p => { %>
+                    <li class="cart-item">
+              <div class="cart-item-image">
+                <img src="<%= p.imageUrl %>" alt="<%= p.title %>">
+              </div>
+              <div class="cart-item-info">
+                            <p class="cart-item-title"><%= p.title %> (<%= p.cartItem.quantity %>)</p>
+                            <p class="cart-item-price"><%= p.price %> FCFA</p>
+                        </div>
+                        <form action="/panier-supprimer-produit" method="POST" style="margin: 0; padding: 0; background: none; border: none; width: auto; box-shadow: none;">
+                            <input type="hidden" name="productId" value="<%= p.id %>">
+                            <button type="submit" class="btn btn-danger" style="padding: 0.5rem 1rem; font-size: 0.8rem; background: rgba(255, 60, 60, 0.1); border: 1px solid rgba(255, 60, 60, 0.3); color: #ff6b6b;">
+                                <span>Supprimer</span>
+                            </button>
+                        </form>
+                    </li>
+                <% }) %>
+            </ul>
+        <% } else { %>
+            <p style="text-align: center; color: var(--text-muted);">Le panier est actuellement vide.</p>
+        <% } %>
+      
+
+    </main>
+  </body>
+</html>
